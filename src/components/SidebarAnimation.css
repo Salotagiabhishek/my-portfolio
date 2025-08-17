@@ -2,8 +2,8 @@
 .sidebar-animation-container {
   position: fixed;
   top: 0;
-  left: var(--sidebar-open-width);
-  width: calc(100vw - var(--sidebar-open-width));
+  left: var(--sidebar-width);
+  width: calc(100vw - var(--sidebar-width));
   height: 100vh;
   z-index: 5;
   pointer-events: none;
@@ -34,16 +34,31 @@
   color: rgba(56, 189, 248, 0.6);
   opacity: 0.7;
 }
-
 .code-line {
   margin-bottom: 0.3rem;
   white-space: nowrap;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .sidebar-animation-container {
-    left: var(--sidebar-closed-width);
-    width: calc(100vw - var(--sidebar-closed-width));
+    left: var(--sidebar-collapsed-width);
+    width: calc(100vw - var(--sidebar-collapsed-width));
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar-animation-container {
+    position: relative;
+    left: 0;
+    width: 100vw;
+    height: 110px;
+    z-index: 4;
+    box-shadow: none;
+  }
+  .code-animation {
+    bottom: 6px;
+    right: 6px;
+    font-size: 0.6rem;
   }
 }
 

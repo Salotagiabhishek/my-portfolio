@@ -1,4 +1,5 @@
-/* Sidebar.css */
+/* src/components/Sidebar.css */
+
 :root {
   --primary-color: #3a86ff;
   --primary-light: rgba(58, 134, 255, 0.1);
@@ -9,6 +10,8 @@
   --text-secondary: #a9b1d6;
   --success-color: #06d6a0;
   --border-radius: 12px;
+  --sidebar-width: 300px;
+  --sidebar-collapsed-width: 80px;
 }
 
 .professional-theme {
@@ -18,7 +21,8 @@
 }
 
 .sidebar {
-  width: 300px;
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
   height: 100vh;
   color: var(--text-primary);
   display: flex;
@@ -27,12 +31,13 @@
   left: 0;
   top: 0;
   z-index: 1000;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
 }
 
 .sidebar.closed {
-  width: 80px;
+  width: var(--sidebar-collapsed-width);
+  min-width: var(--sidebar-collapsed-width);
 }
 
 .toggle-btn {
@@ -53,6 +58,9 @@
   z-index: 10;
 }
 
+.toggle-btn:focus {
+  outline: 2px solid var(--primary-color);
+}
 .toggle-btn:hover {
   background: var(--primary-light);
   color: var(--primary-color);
@@ -95,7 +103,7 @@
 
 .profile-section h2 {
   margin: 10px 0 5px;
-  font-size: 1.4rem;
+  font-size: 1.1rem;
   font-weight: 600;
   color: var(--text-primary);
   text-align: center;
@@ -124,15 +132,21 @@
   color: var(--text-secondary);
   transition: all 0.3s ease;
 }
-
 .skill-badge:hover {
   transform: translateY(-3px);
 }
-
-.react-icon { color: #61dafb; }
-.js-icon { color: #f7df1e; }
-.node-icon { color: #68a063; }
-.mongo-icon { color: #47a248; }
+.react-icon {
+  color: #61dafb;
+}
+.js-icon {
+  color: #f7df1e;
+}
+.node-icon {
+  color: #68a063;
+}
+.mongo-icon {
+  color: #47a248;
+}
 
 .main-nav {
   width: 100%;
@@ -157,18 +171,28 @@
   transition: all 0.3s ease;
   position: relative;
   color: var(--text-secondary);
+  animation: slideIn 0.4s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 .nav-item:hover {
   background: var(--dark-bg-light);
   color: var(--text-primary);
 }
-
 .nav-item.active {
   background: linear-gradient(90deg, var(--primary-light) 0%, transparent 100%);
   color: var(--primary-color);
 }
-
 .nav-link {
   display: flex;
   align-items: center;
@@ -176,7 +200,6 @@
   color: inherit;
   width: 100%;
 }
-
 .nav-icon {
   font-size: 1.2rem;
   margin-right: 15px;
@@ -185,12 +208,10 @@
   align-items: center;
   justify-content: center;
 }
-
 .nav-text {
   font-weight: 500;
   transition: all 0.3s ease;
 }
-
 .active-indicator {
   position: absolute;
   right: 20px;
@@ -209,14 +230,12 @@
   position: relative;
   z-index: 2;
 }
-
 .social-links {
   display: flex;
   justify-content: center;
   gap: 15px;
   margin-bottom: 20px;
 }
-
 .social-link {
   color: var(--text-secondary);
   transition: all 0.3s ease;
@@ -227,23 +246,10 @@
   height: 36px;
   border-radius: 50%;
 }
-
 .social-link:hover {
   color: var(--primary-color);
   background: var(--primary-light);
   transform: translateY(-3px);
-}
-
-.collapsed-social {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  padding: 10px 0;
-}
-
-.sidebar.closed .collapsed-social {
-  display: flex;
 }
 
 .hire-me {
@@ -265,53 +271,108 @@
   width: 100%;
   box-shadow: 0 4px 15px rgba(58, 134, 255, 0.3);
 }
-
 .hire-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(58, 134, 255, 0.4);
 }
 
+/* New chatbot button styling */
+.chatbot-btn {
+  background: #0ea5e9; /* vibrant blue */
+  box-shadow: 0 4px 10px rgba(14, 165, 233, 0.4);
+}
+.chatbot-btn:hover {
+  background: #0284c7;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.6);
+  transform: translateY(-2px);
+}
+
 /* Page Content Styles */
 .page-content {
-  margin-left: 300px;
+  margin-left: var(--sidebar-width);
   padding: 20px;
   transition: margin 0.3s ease;
 }
-
 .sidebar.closed ~ .page-content {
-  margin-left: 80px;
+  margin-left: var(--sidebar-collapsed-width);
 }
 
-/* Animations */
-@keyframes slideIn {
-  from { transform: translateX(-10px); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
+/* Responsive - Mobile & Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 230px;
+  }
 }
-
-.nav-item {
-  animation: slideIn 0.4s ease forwards;
-}
-
-.nav-item:nth-child(1) { animation-delay: 0.1s; }
-.nav-item:nth-child(2) { animation-delay: 0.2s; }
-.nav-item:nth-child(3) { animation-delay: 0.3s; }
-.nav-item:nth-child(4) { animation-delay: 0.4s; }
-.nav-item:nth-child(5) { animation-delay: 0.5s; }
-
-/* Responsive Adjustments */
 @media (max-width: 768px) {
   .sidebar {
-    width: 100%;
+    width: 100vw;
+    min-width: 100vw;
     height: auto;
     position: relative;
+    z-index: 1002;
   }
-  
   .sidebar.closed {
-    width: 100%;
+    width: 100vw;
+    min-width: 100vw;
     height: 80px;
+    position: relative;
   }
-  
-  .page-content {
+  .toggle-btn {
+    position: static;
+    left: 20px;
+    top: 20px;
+    right: unset;
+    transform: none;
+    width: 36px;
+    height: 36px;
+  }
+  .profile-section {
+    flex-direction: row;
+    align-items: center;
+    padding: 20px 10px;
+  }
+  .profile-img-container {
+    margin-bottom: 0;
+    margin-right: 10px;
+  }
+  .skills-badges {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .main-nav {
+    padding: 0 10px;
+  }
+  .nav-item,
+  .nav-link {
+    padding: 8px 10px;
+  }
+  .sidebar-footer {
+    padding: 10px;
+  }
+  .hire-me {
     margin-left: 0;
+    width: 100%;
+  }
+  .page-content,
+  .sidebar.closed ~ .page-content {
+    margin-left: 0;
+    padding: 10px;
+  }
+}
+@media (max-width: 500px) {
+  .profile-img {
+    width: 50px;
+    height: 50px;
+  }
+  .profile-section h2,
+  .title {
+    font-size: 0.8rem;
+  }
+  .sidebar {
+    height: auto;
+  }
+  .chatbot-btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
   }
 }

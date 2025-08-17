@@ -8,7 +8,6 @@ const SidebarAnimation = () => {
   const [lines, setLines] = useState([]);
 
   useEffect(() => {
-    // Create initial dots
     const initialDots = Array.from({ length: 30 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
@@ -18,8 +17,6 @@ const SidebarAnimation = () => {
       speed: Math.random() * 0.1 + 0.03
     }));
     setDots(initialDots);
-
-    // Create code-like lines
     const codeLines = [
       "npm start development",
       "// Building portfolio...",
@@ -29,10 +26,8 @@ const SidebarAnimation = () => {
       "while(coding) { innovate(); }"
     ];
     setLines(codeLines);
-
-    // Animation loop for dots
     const interval = setInterval(() => {
-      setDots(prevDots => 
+      setDots(prevDots =>
         prevDots.map(dot => ({
           ...dot,
           y: (dot.y + dot.speed) % 100,
@@ -40,13 +35,11 @@ const SidebarAnimation = () => {
         }))
       );
     }, 50);
-
     return () => clearInterval(interval);
   }, []);
 
   return (
     <div className="sidebar-animation-container">
-      {/* Matrix-like dots background */}
       <div className="dots-background">
         {dots.map(dot => (
           <motion.div
@@ -64,17 +57,16 @@ const SidebarAnimation = () => {
         ))}
       </div>
 
-      {/* Code-like text animation */}
       <div className="code-animation">
         {lines.map((line, index) => (
           <motion.div
             key={index}
             className="code-line"
             initial={{ opacity: 0, x: -20 }}
-            animate={{ 
+            animate={{
               opacity: [0, 0.7, 0.7, 0],
               x: 0,
-              transition: { 
+              transition: {
                 delay: index * 0.5,
                 duration: 6,
                 repeat: Infinity,

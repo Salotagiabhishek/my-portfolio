@@ -33,45 +33,45 @@ const About = () => {
     },
   ];
 
-  const projects = [
-    {
-      title: "Dairy Management System",
-      description:
-        "A web-based DBMS project for Milk storage management involving amount of milk collected and milk sold.",
-      technologies: "MySQL, PHP, JavaScript, HTML, CSS",
-    },
-    {
-      title: "Neutralizing Enemies Using Nano Drone With AI",
-      description:
-        "Utilizing nano drones enabled with artificial intelligence for neutralizing hostile targets with precision.",
-      technologies: "AI, Computer Vision",
-    },
-    {
-      title: "SmartTasker: AI-Powered Productivity Dashboard",
-      description:
-        "Built an intelligent productivity dashboard that helps users manage tasks efficiently using AI-driven prioritization.",
-      technologies: "Flask, JavaScript, SQLite, NLP",
-    },
-  ];
+  // const projects = [
+  //   {
+  //     title: "Dairy Management System",
+  //     description:
+  //       "A web-based DBMS project for Milk storage management involving amount of milk collected and milk sold.",
+  //     technologies: "MySQL, PHP, JavaScript, HTML, CSS",
+  //   },
+  //   {
+  //     title: "Neutralizing Enemies Using Nano Drone With AI",
+  //     description:
+  //       "Utilizing nano drones enabled with artificial intelligence for neutralizing hostile targets with precision.",
+  //     technologies: "AI, Computer Vision",
+  //   },
+  //   {
+  //     title: "SmartTasker: AI-Powered Productivity Dashboard",
+  //     description:
+  //       "Built an intelligent productivity dashboard that helps users manage tasks efficiently using AI-driven prioritization.",
+  //     technologies: "Flask, JavaScript, SQLite, NLP",
+  //   },
+  // ];
 
-  const skillCategories = [
-    {
-      name: "Frontend",
-      skills: ["React", "JavaScript", "TypeScript", "HTML/CSS"],
-    },
-    {
-      name: "Backend",
-      skills: ["Node.js", "Python", "Java", "REST APIs"],
-    },
-    {
-      name: "Databases & Tools",
-      skills: ["PostgreSQL", "SQL", "Git", "VS Code"],
-    },
-  ];
+  // const skillCategories = [
+  //   {
+  //     name: "Frontend",
+  //     skills: ["React", "JavaScript", "TypeScript", "HTML/CSS"],
+  //   },
+  //   {
+  //     name: "Backend",
+  //     skills: ["Node.js", "Python", "Java", "REST APIs"],
+  //   },
+  //   {
+  //     name: "Databases & Tools",
+  //     skills: ["PostgreSQL", "SQL", "Git", "VS Code"],
+  //   },
+  // ];
 
   const achievements = [
     "Selected for KSCST 2024 for final-year project on AI-enabled Nano Drones",
-    "First prize in coding competition held at college",
+    "First prize in coding competition held at Techverve Solutions Private Limited",
     "Second prize for research paper titled 'Software World'",
   ];
 
@@ -140,7 +140,7 @@ const About = () => {
           </div>
         </section>
 
-        <section className="projects-section">
+        {/* <section className="projects-section">
           <h2 className="section-title">Projects</h2>
           <div className="projects-grid">
             {projects.map((project, index) => (
@@ -151,9 +151,9 @@ const About = () => {
               </div>
             ))}
           </div>
-        </section>
+        </section> */}
 
-        <section className="skills-section">
+        {/* <section className="skills-section">
           <h2 className="section-title">Technical Skills</h2>
           <div className="skills-grid">
             {skillCategories.map((category, index) => (
@@ -169,7 +169,7 @@ const About = () => {
               </div>
             ))}
           </div>
-        </section>
+        </section> */}
 
         <section className="achievements-section">
           <h2 className="section-title">Achievements</h2>
